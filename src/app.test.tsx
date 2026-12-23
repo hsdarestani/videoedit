@@ -32,6 +32,8 @@ test('editor entry renders imported footage, manually changes frames, queues rea
  await waitFor(async()=>{expect((await run('get',{id:a.id})).edit.exposure).toBeCloseTo(.07)}, {timeout:8000});
  fireEvent.click(screen.getByText('Render frames',{exact:true}));
  await waitFor(()=>{expect(document.querySelectorAll('.phase-img img[src*="preview"]').length).toBe(3)},{timeout:20000});
+ fireEvent.click(screen.getByText('Preview edit',{exact:true}));
+ await waitFor(()=>{expect(document.querySelectorAll('.monitor video').length).toBe(2)},{timeout:20000});
  fireEvent.click(screen.getByText('Output',{exact:true}));
  await screen.findByText('Preset',{exact:true});
  fireEvent.click(screen.getByText('Render package',{exact:true}));

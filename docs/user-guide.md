@@ -8,7 +8,7 @@ See `windows-release.md`. Install once, launch Ayman Video Studio from the Start
 
 Projects lists imported exercise IDs, instructor, collection, category and status. Assign metadata in the Edit inspector and use search/filter. Drop videos or import a folder; the originals remain untouched. Proxies store a smaller H.264 version for smooth playback. If a video is moved, restore it at its original path or import the new source into a project.
 
-Video Studio uses a source monitor and timeline. Move the playhead and step frames; set In/Out or type exact times and use speed to ensure the output lasts 3–8 seconds. Use normalized crop (left/top/width/height), zoom, rotation and aspect; letterbox padding prevents stretching. Adjust color gently. Compare renders a real processed still; the mobile icon scales the comparison to a phone-width preview. Click Render frames after changing crop, corrections or phase choices. Until rendered, each phase displays a clearly labeled source thumbnail placeholder.
+Video Studio uses a source monitor and timeline. Move the playhead and step frames; set In/Out or type exact times and use speed to ensure the output lasts 3–8 seconds. Use normalized crop (left/top/width/height), zoom, rotation and aspect; letterbox padding prevents stretching. Adjust color gently. Compare renders a real processed still; Preview edit renders a separate actual MP4 with corrections and overlays so you can watch it before final export. Drag trim handles or use precise time and frame controls. The mobile icon scales the comparison to a phone-width preview. Click Render frames after changing crop, corrections or phase choices. Until rendered, each phase displays a clearly labeled source thumbnail placeholder.
 
 Tracking contains local visualization overlays, not a medical assessment. Landmark indices follow MediaPipe conventions; choosing joint/angle/path type sets an initial triplet. Use normalized manual points or keyframes where tracking is incorrect. Check Approve correctness annotation only after manual qualified review. Settings allows custom movement triplets for different exercises.
 
@@ -16,7 +16,7 @@ Text accepts five editable educational facts; time, position, color/font, safe m
 
 Batch queue: choose multiple exercise rows via checkboxes, select template and preset, analyze and export. Use few parallel workers (1–2 on the target machine), pause dispatch, cancel and retry. Low-confidence suggestions are not applied automatically. Manual trim and phase capture remain usable even with no detected pose.
 
-Review: open Export, click an exercise to inspect both actual videos and three images, review warnings, verify text/crop/landmarks, and manually confirm approval. Reprocess after edits. Export manifest includes only currently approved assets. Do not approve commercial footage until client branding and instruction are verified.
+Review: filter for low-confidence, pending or approved assets. Open Export, click an exercise to inspect both actual videos and three images, review warnings, verify text/crop/landmarks, and manually confirm approval. Reprocess after edits. Export manifest includes only currently approved assets. Do not approve commercial footage until client branding and instruction are verified.
 
 ## Troubleshooting
 

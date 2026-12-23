@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'..');
 const allowed=new Set();
 let project,mainWindow,dispatching=false,closing=false;
 const active=new Map();
-const commands=new Set(['state','get','import','save','settings','enqueue','cancel','retry','review','manifest','brand','preset','preview','recover','cleanup','dispatch']);
+const commands=new Set(['state','get','import','save','settings','enqueue','cancel','retry','review','manifest','brand','preset','preview','previewclip','recover','cleanup','dispatch']);
 function workerCmd(){
  if(app.isPackaged){const exe=process.platform==='win32'?'ayman-engine.exe':'ayman-engine';const native=path.join(process.resourcesPath,'engine','ayman-engine',exe);if(fs.existsSync(native))return [native,[]];if(process.platform==='win32'){return [path.join(process.resourcesPath,'engine','portable-python','python.exe'),[path.join(process.resourcesPath,'engine','portable-worker','worker.py')]];}return [native,[]];}
  const venv=process.platform==='win32'?path.join(root,'.venv','Scripts','python.exe'):path.join(root,'.venv','bin','python');

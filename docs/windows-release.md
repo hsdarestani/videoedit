@@ -29,7 +29,7 @@ The native worker is generated under `engine-dist/ayman-engine/ayman-engine.exe`
 
 ## Current limitations and release gates
 
-- A Windows installer cannot be claimed as built or verified on a Linux-only development environment. The included Windows CI workflow must pass and the installer must be installed and opened on Windows before release sign-off.
+- Version 0.1.0 passed the Windows Actions build and native packaged playback test; the installer is available in [run 51421528290](https://github.com/hsdarestani/videoedit/actions/runs/51421528290). The newer version 0.1.1 has its own Windows validation run. Installation on the target Windows 11 machine remains a release gate.
 - Optional NVIDIA acceleration depends on the exact FFmpeg build, GPU driver, and availability of `h264_nvenc`. The core workflow must remain usable with software encoding when NVIDIA encoding is unavailable. Verify both on the specified GTX 1650 SUPER PC.
 - Installers are unsigned unless a publisher code-signing certificate has been configured. Windows SmartScreen may therefore display warnings; sign release packages with an appropriate publisher certificate before general distribution.
 - FFmpeg is an external dependency, not part of our redistributed installer. This avoids shipping a third-party binary without its exact corresponding source/license materials. The OpenCV wheel may itself include FFmpeg libraries, requiring independent review. See `docs/dependency-licenses.md`, `vendor/README.md` and FFmpeg's [licensing guidance](https://ffmpeg.org/legal.html).

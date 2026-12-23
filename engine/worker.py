@@ -142,6 +142,8 @@ class Project:
             if p.is_dir() and time.time()-p.stat().st_mtime>60*60: shutil.rmtree(p,ignore_errors=True); removed+=1
         for p in Path(cfg["cacheDir"]).glob("*/preview/*.webp"):
             if time.time()-p.stat().st_mtime>7*86400: p.unlink(missing_ok=True);removed+=1
+        for p in Path(cfg["cacheDir"]).glob("*/preview-clips/*"):
+            if p.is_dir() and time.time()-p.stat().st_mtime>86400: shutil.rmtree(p,ignore_errors=True);removed+=1
         return removed
     def cancel(self,id):
         self.db.execute("UPDATE jobs SET cancel=1,status=CASE WHEN status='queued' THEN 'cancelled' ELSE status END,ended=CASE WHEN status='queued' THEN ? ELSE ended END,message='Cancellation requested' WHERE id=? AND status IN ('queued','running')",(now(),id)); self.db.commit(); return True
@@ -192,6 +194,18 @@ class Project:
         self.db.execute("INSERT OR REPLACE INTO brands VALUES(?,?,?)",(id,str(data["name"])[:120],dumps(brand))); self.db.commit(); return id
     def preset(self,data):
         self.db.execute("INSERT OR REPLACE INTO presets VALUES(?,?)",(str(data["name"])[:120],dumps({k:v for k,v in data["data"].items() if k not in ("in","out","phases")}))); self.db.commit(); return True
+    def previewclip(self,data):
+        """Generate a low-resolution actual edited video, independent from final export/review."""
+        a=self.asset(data["id"])
+        e=normalize_edit({**a["edit"],**data.get("edit",{})},a["meta"])
+        e["resolution"]=min(480,e["resolution"]); e["imageWidth"]=min(320,e["imageWidth"])
+        e["bitrate"]=min(1800,e["bitrate"]); e["combinedPreview"]=False
+        folder=Path(self.cfg()["cacheDir"])/a["id"]/"preview-clips"/uuid.uuid4().hex
+        result=render_package(a,e,a["analysis"] or {},folder)
+        old=sorted(folder.parent.iterdir(),key=lambda x:x.stat().st_mtime,reverse=True)[3:]
+        for item in old:
+            if item.is_dir(): shutil.rmtree(item,ignore_errors=True)
+        return result
     def preview(self,data):
         a=self.asset(data["id"]); e=normalize_edit({**a["edit"],**data.get("edit",{})},a["meta"])
         t=max(0,min(a["meta"]["duration"]-1/a["meta"]["fps"],float(data["t"])))
@@ -214,7 +228,7 @@ def main():
     parser=argparse.ArgumentParser(); parser.add_argument("--project",required=True); parser.add_argument("command"); parser.add_argument("payload",nargs="?",default="{}")
     args=parser.parse_args(); data=json.loads(args.payload)
     p=Project(args.project)
-    commands={"state":lambda:p.state(),"get":lambda:p.asset(data["id"]),"import":lambda:p.import_paths(data["paths"]),"save":lambda:p.save(data),"settings":lambda:p.settings(data),"enqueue":lambda:p.enqueue(data),"dispatch":lambda:p.dispatch(),"runjob":lambda:p.runjob(data["id"]),"recover":lambda:p.recover(),"cleanup":lambda:p.cleanup(),"cancel":lambda:p.cancel(data["id"]),"retry":lambda:p.retry(data["id"]),"review":lambda:p.review(data),"manifest":lambda:p.manifest(data),"brand":lambda:p.brand(data),"preset":lambda:p.preset(data),"preview":lambda:p.preview(data)}
+    commands={"state":lambda:p.state(),"get":lambda:p.asset(data["id"]),"import":lambda:p.import_paths(data["paths"]),"save":lambda:p.save(data),"settings":lambda:p.settings(data),"enqueue":lambda:p.enqueue(data),"dispatch":lambda:p.dispatch(),"runjob":lambda:p.runjob(data["id"]),"recover":lambda:p.recover(),"cleanup":lambda:p.cleanup(),"cancel":lambda:p.cancel(data["id"]),"retry":lambda:p.retry(data["id"]),"review":lambda:p.review(data),"manifest":lambda:p.manifest(data),"brand":lambda:p.brand(data),"preset":lambda:p.preset(data),"preview":lambda:p.preview(data),"previewclip":lambda:p.previewclip(data)}
     try:
         if args.command not in commands: raise ValueError("Unsupported command")
         print(dumps({"ok":True,"data":commands[args.command]()}),flush=True)

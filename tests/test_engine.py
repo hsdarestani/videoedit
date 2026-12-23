@@ -62,6 +62,9 @@ def test_real_export_review_and_persistence(studio):
     after=p.preview({"id":a["id"],"t":a["edit"]["in"],"edit":{"exposure":.15,"contrast":1.1}})
     assert ImageChops.difference(Image.open(before).convert("RGB"),Image.open(after).convert("RGB")).getbbox()
     assert p.manifest({})["count"]==0
+    preview=p.previewclip({"id":a["id"],"edit":{"exposure":.12}})
+    assert preview["metadata"]["qa"]["decoded"] and probe(Path(preview["folder"])/"exercise.mp4")["height"]<=480
+    assert p.asset(a["id"])["output"]["folder"]==str(folder)
     p.review({"ids":[a["id"]],"status":"approved","acknowledgeWarnings":True})
     assert p.manifest({})["count"]==1
     q=Project(p.root);assert q.asset(a["id"])["review"]=="approved"

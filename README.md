@@ -2,7 +2,7 @@
 
 Local-first desktop exercise-video production. Import real videos, inspect sampled pose analysis and repetition suggestions, edit non-destructively, render short H.264 demonstrations and three actual source-derived stills, and review exports before approving them. No mandatory paid API, account or cloud inference.
 
-**Release status: 0.1.0 development / validation candidate.** The local media pipeline and editor interaction tests have passed on Linux using licensed real test footage. The Windows application can be packaged, but installation, native media playback and NVENC on the specified Windows 11 / GTX 1650 SUPER computer still require verification. This is not a claim that every requested advanced operation is production validated.
+**Release status: 0.1.1 development / validation candidate.** The local media pipeline and editor interaction tests have passed on Linux using licensed real test footage. Version 0.1.0 passed the native Windows runner build and desktop playback smoke test. Installation and NVENC on the specified Windows 11 / GTX 1650 SUPER computer still require verification. Version 0.1.1 adds rendered video previews, draggable trim handles and review filters; its native runner build needs verification. This is not a claim that every requested advanced operation is production validated.
 
 ## Quick start (Windows development)
 
@@ -23,7 +23,7 @@ Or use the included launch/setup scripts. FFmpeg is an external dependency so th
 ## Workflow
 
 1. Open a project folder; import videos or a folder from Import, or drop files into the app. A cache stores H.264 proxies and contact sheets. The SQLite database retains source paths; source files are never overwritten.
-2. Select a video in Video Studio. Use Space to play/pause, ←/→ to step source timestamps, I/O to mark trim. Select preset, transform and color controls. Source proxy playback is distinct from the actual processed still in Compare.
+2. Select a video in Video Studio. Use Space to play/pause, ←/→ to step source timestamps, I/O to mark trim. Select preset, transform and color controls. Source proxy playback is distinct from the actual processed still in Compare; Preview edit renders and plays a low-resolution edited MP4 without approving or replacing the final asset.
 3. Analyze with the local MediaPipe model and exercise template. Inspect confidence and suggested beginning/middle/end. Correct every decision manually when necessary. Use the playhead to replace phase frames.
 4. Add optional tracked landmarks, angle guides, movement trails or text. Change landmark IDs, manual coordinates and keyframes. Do not use correctness annotations until a qualified reviewer approves them. Add verified German educational text or store longer facts as metadata.
 5. Configure brand assets, reusable presets and export settings. Render an H.264 MP4 plus three WebP stills, thumbnail and JSON metadata. Default 1080p / 30 fps / muted. Every output remains pending review.
