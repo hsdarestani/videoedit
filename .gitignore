@@ -1,0 +1,19 @@
+.venv/
+node_modules/
+dist/
+release/
+build/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite*
+*.log
+engine-dist/
+sample/work/
+.DS_Store
+
+vendor/generated-notices/
+# Downloaded reproducible assets and generated media (available separately)
+models/*.task
+sample/source/*.webm
+sample/exports/

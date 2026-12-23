@@ -1,0 +1,47 @@
+import {test,afterEach,expect,vi} from 'vitest';
+import {render,waitFor,fireEvent,screen,cleanup} from '@testing-library/react';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {mkdtempSync,existsSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {App} from './main';
+const exec=promisify(execFile);
+const temp=mkdtempSync(path.join(tmpdir(),'ayman-ui-test-'));
+const python=process.platform==='win32'?path.resolve('.venv/Scripts/python.exe'):path.resolve('.venv/bin/python');
+const bin=existsSync(python)?python:(process.platform==='win32'?'python':'python3');
+async function run(command:string,payload:object={}){
+ const {stdout}=await exec(bin,[path.resolve('engine/worker.py'),'--project',temp,command,JSON.stringify(payload)],{maxBuffer:30*1024*1024,env:{...process.env,PYTHONUTF8:'1'}});
+ const r=JSON.parse(stdout.trim().split(/\r?\n/).at(-1)!);if(!r.ok)throw Error(r.error);return r.data;
+}
+afterEach(()=>{cleanup();rmSync(temp,{recursive:true,force:true})});
+test('editor entry renders imported footage, manually changes frames, queues real media export',async()=>{
+ const imported=await run('import',{paths:[path.resolve('sample/source/weighted-squat.webm')]});
+ const a=imported.imported[0];
+ window.studio={run,projects:async()=>({current:temp,recent:[temp]}),choose:async()=>[],openProject:async()=>null,openOutput:async()=>{},paths:()=>[]};
+ render(<App/>);
+ await screen.findByText('Exercise library');
+ const row=await screen.findByText('weighted-squat',{exact:true});
+ fireEvent.click(row);
+ await screen.findByText('SOURCE PREVIEW');
+ expect(document.querySelector('video')?.src).toContain('studio-media:');
+ fireEvent.click(screen.getByText('Color',{exact:true}));
+ await screen.findByText('Natural correction');
+ const control=document.querySelector('.slider input[type=number]')!;
+ fireEvent.change(control,{target:{value:'0.07'}});
+ await waitFor(async()=>{expect((await run('get',{id:a.id})).edit.exposure).toBeCloseTo(.07)}, {timeout:8000});
+ fireEvent.click(screen.getByText('Render frames',{exact:true}));
+ await waitFor(()=>{expect(document.querySelectorAll('.phase-img img[src*="preview"]').length).toBe(3)},{timeout:20000});
+ fireEvent.click(screen.getByText('Output',{exact:true}));
+ await screen.findByText('Preset',{exact:true});
+ fireEvent.click(screen.getByText('Render package',{exact:true}));
+ await waitFor(async()=>{expect((await run('state')).jobs.some((j:any)=>j.kind==='export'&&j.status==='queued')).toBe(true)},{timeout:8000});
+ const job=(await run('dispatch'))[0]; const exported=await run('runjob',{id:job});
+ expect(exported.metadata.qa.decoded).toBe(true);expect(existsSync(path.join(exported.folder,'exercise.mp4'))).toBe(true);
+ fireEvent.click(screen.getByRole('button',{name:'Export'}));
+ await screen.findByText('Quality review');
+ await waitFor(()=>{expect(screen.getByText('Rendered output')).toBeTruthy()},{timeout:8000});
+ vi.spyOn(window,'confirm').mockReturnValue(true);
+ fireEvent.click(screen.getByText('Approve reviewed',{exact:true}));
+ await waitFor(async()=>{expect((await run('get',{id:a.id})).review).toBe('approved')},{timeout:8000});
+});

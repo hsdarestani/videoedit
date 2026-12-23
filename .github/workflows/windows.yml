@@ -1,0 +1,97 @@
+name: Windows validation and installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install FFmpeg for automated tests
+        shell: pwsh
+        run: |
+          choco install ffmpeg --yes --no-progress
+          ffmpeg -version
+          ffprobe -version
+      - name: Install engine dependencies
+        run: python -m pip install -r engine/requirements.txt
+      - name: Install interface dependencies
+        run: npm ci
+      - name: Fetch and verify local model and sample media
+        run: python scripts/fetch_assets.py
+      - name: Run media engine tests
+        run: npm test
+      - name: Run editor interaction test
+        run: npm run test:ui
+      - name: Build interface
+        run: npm run build
+      - name: Collect bundled dependency notices
+        run: python scripts/collect_notices.py
+      - name: Package native Windows media engine
+        run: python scripts/package_engine.py
+      - name: Check native media worker startup
+        shell: pwsh
+        run: |
+          & .\engine-dist\ayman-engine\ayman-engine.exe --help
+          if ($LASTEXITCODE -ne 0) { throw "Packaged worker failed to start: $LASTEXITCODE" }
+      - name: Build offline desktop installer
+        # No credentials or automatic publication; release artifacts remain private
+        # to this repository until manually reviewed and published.
+        run: npm run dist:win -- --publish never
+      - name: Test Windows desktop playback
+        shell: pwsh
+        run: |
+          $env:AYMAN_SMOKE = '1'
+          $env:AYMAN_PROJECT = Join-Path $env:RUNNER_TEMP 'ayman-desktop-smoke'
+          $env:AYMAN_SMOKE_INPUT = (Resolve-Path 'sample/source/weighted-squat.webm').Path
+          $env:AYMAN_SMOKE_RESULT = Join-Path $env:RUNNER_TEMP 'ayman-smoke.json'
+          $process = Start-Process -FilePath 'release/win-unpacked/Ayman Video Studio.exe' -Wait -PassThru
+          if ($process.ExitCode -ne 0 -or -not (Test-Path $env:AYMAN_SMOKE_RESULT)) { throw 'Windows desktop playback smoke test failed.' }
+          Get-Content $env:AYMAN_SMOKE_RESULT
+          Remove-Item Env:AYMAN_SMOKE
+      - name: Render technical sample packages
+        run: python scripts/validate_samples.py
+      - name: Store rendered samples
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ayman-technical-samples
+          path: |
+            sample/exports
+            sample/source/LICENSE-and-attribution.md
+            sample/validation.json
+      - name: Verify installer and write checksums
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem release -Filter *.exe -File)
+          if ($installers.Count -eq 0) { throw 'No Windows installer generated.' }
+          $installers | ForEach-Object {
+            $sum = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$sum  $($_.Name)"
+          } | Set-Content release/SHA256SUMS.txt
+      - name: Store Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ayman-Video-Studio-Windows-x64
+          path: |
+            release/*.exe
+            release/SHA256SUMS.txt
+            scripts/install-ffmpeg.ps1
+          if-no-files-found: error

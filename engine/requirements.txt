@@ -1,0 +1,6 @@
+mediapipe==1.5.0
+opencv-contrib-python==5.1.0.95
+numpy>=2,<3
+Pillow>=11,<13
+pytest>=8,<10
+pyinstaller>=6.15,<7
