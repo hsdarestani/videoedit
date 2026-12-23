@@ -4,6 +4,9 @@ Unicode true
 !ifndef APP_SRC
   !error "Provide APP_SRC directory with the assembled Windows application"
 !endif
+!ifndef UNINSTALL_INCLUDE
+  !error "Provide exact generated uninstall file list"
+!endif
 !ifndef OUTFILE
   !define OUTFILE "Ayman-Video-Studio-Setup-x64.exe"
 !endif
@@ -53,9 +56,15 @@ SectionEnd
 Section "Uninstall"
   SetShellVarContext current
   Delete "$DESKTOP\Ayman Video Studio.lnk"
-  RMDir /r "$SMPROGRAMS\Ayman Video Studio"
-  ; Delete application installation only. Project files, source videos and exports are elsewhere.
-  RMDir /r "$INSTDIR"
+  Delete "$SMPROGRAMS\Ayman Video Studio\Ayman Video Studio.lnk"
+  Delete "$SMPROGRAMS\Ayman Video Studio\Install FFmpeg.lnk"
+  Delete "$SMPROGRAMS\Ayman Video Studio\Uninstall.lnk"
+  RMDir "$SMPROGRAMS\Ayman Video Studio"
+  ; Delete exactly the paths that this installer provided. Never recursively
+  ; delete an arbitrary custom directory or any project data placed there.
+  !include "${UNINSTALL_INCLUDE}"
+  Delete "$INSTDIR\Uninstall.exe"
+  RMDir "$INSTDIR"
   DeleteRegKey HKCU "Software\AymanVideoStudio"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AymanVideoStudio"
 SectionEnd

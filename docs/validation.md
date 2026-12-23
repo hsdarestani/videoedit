@@ -16,3 +16,9 @@ Validation was performed in the Linux development environment against actual exe
 Install and open the Windows candidate on Windows 11; run actual footage through GPU and CPU paths; visually inspect tracked overlays, frame accuracy, text readability, SVG logo and custom font handling; test dozens of mixed-format videos and interruption/recovery at scale; confirm storage and performance; complete exact native dependency/codec licensing and installer signing. Supply actual Ayman footage and real brand logo/color/font assets, then make three review samples for client approval. There is no client footage in this repository.
 
 The included test samples deliberately remain unapproved. No automated pose estimate is a determination of medically correct movement.
+
+## Batch load test
+
+The optional `python scripts/stress_batch.py --count 24 --workers 2` generated 24/24 valid, fully decoded MP4 and three-image packages in roughly 38 seconds on this development host, with all outputs remaining pending review. Each input is a separate copy of the same licensed video: evidence for multi-process queue throughput and storage, not generalization to diverse motion or target-PC speed. See `sample/batch-validation.json`.
+
+The first Windows Actions run passed dependency setup, pinned media acquisition, the six integration tests, the editor interaction test, the TypeScript build and native packaged worker startup. The installer and native GUI playback smoke test were still running at this update.

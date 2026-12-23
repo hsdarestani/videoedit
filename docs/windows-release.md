@@ -34,3 +34,7 @@ The native worker is generated under `engine-dist/ayman-engine/ayman-engine.exe`
 - Installers are unsigned unless a publisher code-signing certificate has been configured. Windows SmartScreen may therefore display warnings; sign release packages with an appropriate publisher certificate before general distribution.
 - FFmpeg is an external dependency, not part of our redistributed installer. This avoids shipping a third-party binary without its exact corresponding source/license materials. The OpenCV wheel may itself include FFmpeg libraries, requiring independent review. See `docs/dependency-licenses.md`, `vendor/README.md` and FFmpeg's [licensing guidance](https://ffmpeg.org/legal.html).
 - A passing build is not sufficient proof of production readiness. An operator must check import, preview, export, recovery and GPU/CPU fallback on the actual target before processing commercial assets.
+
+## Optional cross-build candidate
+
+The native Windows Actions workflow is the supported path. A Linux-built Windows package may use the portable CPython/wheel stage instead of PyInstaller, but it does not establish Windows runtime correctness. Electron Builder's conventional NSIS cross-build requires Wine for uninstaller generation; do not mistake a partial setup executable for a valid installer. The optional custom NSIS recipe requires an exact generated file list from `scripts/make_nsis_uninstall_list.py` so uninstallation removes only installed files. Native Windows validation remains required.

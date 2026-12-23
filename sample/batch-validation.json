@@ -1,0 +1,7 @@
+{
+  "input_count": 24,
+  "workers": 2,
+  "exports_successful": 24,
+  "elapsed_seconds": 38.44,
+  "note": "Identical copies of a legally reusable source validate scheduling and export throughput, not diverse exercises or pose accuracy."
+}

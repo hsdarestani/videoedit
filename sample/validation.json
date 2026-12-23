@@ -13,8 +13,9 @@
         "fps": 30.0,
         "codec": "h264",
         "audio": false,
-        "bytes": 5685908,
-        "rotation": 0
+        "bytes": 5645940,
+        "rotation": 0,
+        "frame_count": 175
       },
       "encoder": "libx264",
       "decoded": true
@@ -22,10 +23,10 @@
     "files": {
       "phases.webp": "4fcb1bec024ce8ce6401e27e38518e1939d65103c63701fc134084134020475a",
       "thumbnail.webp": "aec65a6b5aa3c7c341854777e7b62b073dcf4c6e560852bf8e74bee28935e123",
-      "metadata.json": "be5c5902fc3bc0b382c9da8a8ec30779419e6f38c6813f47510e7d1d8ffe6851",
+      "metadata.json": "4a1bf5af88df1f304fc18d7499cbb293bf8099d95b9132a3f835ebb0bfe404b6",
       "middle.webp": "5ea38c8a09027d03d1869372debde774037007cca10f42aa3c1a86fd030cecf2",
       "end.webp": "7e6522a1d4fe248b3fa6761f41a7e55d1ca46fe1c97d98357a144acc56fd4a4a",
-      "exercise.mp4": "ffd54ad094d29363eab91e7ccd8ec8cb45532142cc3a65da58a9a41271289ca5",
+      "exercise.mp4": "5f3556cee7519f81b46aef3dcce34c516a132286d0f55b253604a4cebd23519c",
       "start.webp": "52ec42d3232c614c2760f5a822f579154132e4160712afde4cc50eba8af1426c"
     }
   },
@@ -43,8 +44,9 @@
         "fps": 30.0,
         "codec": "h264",
         "audio": false,
-        "bytes": 5695262,
-        "rotation": 0
+        "bytes": 5732876,
+        "rotation": 0,
+        "frame_count": 175
       },
       "encoder": "libx264",
       "decoded": true
@@ -52,10 +54,10 @@
     "files": {
       "phases.webp": "b041918175a82fdc7e609c4a941828a1a749423a49aef03bdb4472a17b22e594",
       "thumbnail.webp": "501eb205699368654cf36477b6648613f793df562eb1e2487813c3cb6a722fba",
-      "metadata.json": "71a4e10fdd76abe99c52ef32c01085fd0fbfe8970b574786afc3ccae4a69efa5",
+      "metadata.json": "48a9c84b166ed49f0ea47c25f326f915458165c1b326fff0780308b65a58ce01",
       "middle.webp": "4b888d200a0388120c77134ee83d94e12b3e03229dc8b3035da9afa9ed31d084",
       "end.webp": "c096a9fbc2f4f4ce8053c92d29e5496665db7b6b23b7256ab19239044b8906c5",
-      "exercise.mp4": "26545f83df1b3a5f299001e1b0d851d1c848c28ad43a41b7304d10da817ce6e9",
+      "exercise.mp4": "e37501cc3d1d7e6d320e5b56b3259d4763532be25604ec9e79a4d8670ab710ee",
       "start.webp": "ebac13fd8f9fcba590194be2a9f0435db483d192949cd8c53b2982f24c16e086"
     }
   },
@@ -64,6 +66,7 @@
     "duration": 5.833333,
     "qa": {
       "warnings": [
+        "Text may overlap the instructor; review safe placement",
         "Crop may obscure body landmarks"
       ],
       "video": {
@@ -73,8 +76,9 @@
         "fps": 30.0,
         "codec": "h264",
         "audio": false,
-        "bytes": 5685409,
-        "rotation": 0
+        "bytes": 5607931,
+        "rotation": 0,
+        "frame_count": 175
       },
       "encoder": "libx264",
       "decoded": true
@@ -82,10 +86,10 @@
     "files": {
       "phases.webp": "4fcb1bec024ce8ce6401e27e38518e1939d65103c63701fc134084134020475a",
       "thumbnail.webp": "aec65a6b5aa3c7c341854777e7b62b073dcf4c6e560852bf8e74bee28935e123",
-      "metadata.json": "04fcad2a631db32d973a78817ef24891839334af7c56e0a747f1385342e1d567",
+      "metadata.json": "60db1ef51074e88c73ca38d5a07b77280590ce2a2ebe7dbc1fa8b9de165fc796",
       "middle.webp": "5ea38c8a09027d03d1869372debde774037007cca10f42aa3c1a86fd030cecf2",
       "end.webp": "7e6522a1d4fe248b3fa6761f41a7e55d1ca46fe1c97d98357a144acc56fd4a4a",
-      "exercise.mp4": "53d83a079a2f01a059f095d71139d662699f04e7e6ac08a3199a49b18ac448c4",
+      "exercise.mp4": "4d776387d1d230e9eed59ad95d1ac00412be74ffe2544a09c34833d31e7966ba",
       "start.webp": "52ec42d3232c614c2760f5a822f579154132e4160712afde4cc50eba8af1426c"
     }
   }
