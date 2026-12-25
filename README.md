@@ -2,7 +2,7 @@
 
 Local-first desktop exercise-video production. Import real videos, inspect sampled pose analysis and repetition suggestions, edit non-destructively, render short H.264 demonstrations and three actual source-derived stills, and review exports before approving them. No mandatory paid API, account or cloud inference.
 
-**Release status: 0.1.1 development / validation candidate.** The local media pipeline and editor interaction tests have passed on Linux using licensed real test footage. Version 0.1.0 passed the native Windows runner build and desktop playback smoke test. Installation and NVENC on the specified Windows 11 / GTX 1650 SUPER computer still require verification. Version 0.1.1 adds rendered video previews, draggable trim handles and review filters; its native runner build needs verification. This is not a claim that every requested advanced operation is production validated.
+**Release status: 0.1.1 development / validation candidate.** The local media pipeline and editor interaction tests have passed on Linux using licensed real test footage. Versions 0.1.0 and 0.1.1 passed the native Windows runner build and desktop playback smoke test. Installation and NVENC on the specified Windows 11 / GTX 1650 SUPER computer still require verification. Version 0.1.1 adds rendered video previews, draggable trim handles and review filters. This is not a claim that every requested advanced operation is production validated. This is not a claim that every requested advanced operation is production validated.
 
 ## Quick start (Windows development)
 
